@@ -20,13 +20,13 @@ The entire workflow was performed on the `world_layoffs` MySQL database, using s
 ## Repository Structure
 
 ```text
-mysql-data-cleaning-project/
+layoffs-data-cleaning-pipeline/
 │
 ├── dataset/
 │   ├── layoffs_raw.csv
 │   └── layoffs_cleaned.csv
 │
-├── sql/
+├── sql scripts/
 │   ├── 01_data_exploration.sql
 │   ├── 02_data_cleaning.sql
 │   └── 03_data_validation.sql
