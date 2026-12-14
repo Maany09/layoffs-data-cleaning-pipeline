@@ -19,7 +19,7 @@ SUM(`date` IS NULL) as null_date,
 SUM(stage IS NULL) AS null_stage,
 SUM(country IS NULL) AS null_country,
 SUM(funds_raised_millions IS NULL) AS null_funds
-FROM layoffs_staging2;
+FROM layoffs;
 
 
 -- Check distincts
@@ -81,10 +81,10 @@ WHERE row_num > 1;
 -- DATA INCONSISTENCIES
 
 SELECT *
-FROM layoffs
+FROM layoffs_staging2
 WHERE company = ''
 OR location = ''
-OR industry = '' OR industry IS NULL
+OR industry = '' OR industry IS NULL OR industry = 'Travel'
 OR total_laid_off = '' OR total_laid_off IS NULL
 OR percentage_laid_off = ''
 OR country = ''

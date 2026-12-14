@@ -261,3 +261,10 @@ WHERE location LIKE 'Lon%';
 UPDATE layoffs_staging2
 SET stage = 'Unknown'
 WHERE company = 'Zapp';
+
+
+ALTER TABLE layoffs_staging2
+DROP COLUMN row_num;
+
+SELECT *
+FROM layoffs_staging2;
