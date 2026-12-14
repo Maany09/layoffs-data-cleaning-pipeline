@@ -1,5 +1,11 @@
 # MySQL Data Cleaning — Global Tech Layoffs (2020–2023)
 
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-CC2927?style=for-the-badge&logo=databricks&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+
+
 An end-to-end data cleaning project built using **MySQL**, transforming a raw global technology layoffs dataset into a structured and validated dataset. The project follows a systematic SQL workflow covering data exploration, duplicate removal, standardization, missing-value treatment, and data validation.
 
 ---
