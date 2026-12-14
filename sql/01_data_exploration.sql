@@ -19,7 +19,7 @@ SUM(`date` IS NULL) as null_date,
 SUM(stage IS NULL) AS null_stage,
 SUM(country IS NULL) AS null_country,
 SUM(funds_raised_millions IS NULL) AS null_funds
-FROM layoffs;
+FROM layoffs_staging2;
 
 
 -- Check distincts
