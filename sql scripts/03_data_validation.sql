@@ -155,3 +155,6 @@ SELECT
 FROM layoffs_staging2;
 
 DESCRIBE layoffs_staging2;
+
+SELECT *
+FROM layoffs_staging2;
