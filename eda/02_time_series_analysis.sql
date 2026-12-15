@@ -98,4 +98,3 @@ WHERE total_laid_off > 0
 GROUP BY `year`, `quarter`
 ORDER BY `year`, `quarter`;
 
-
