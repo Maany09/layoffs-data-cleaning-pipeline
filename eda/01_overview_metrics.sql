@@ -79,10 +79,10 @@ FROM layoffs_staging2;
 SELECT company,MAX(funds_raised_millions) as max_funds_raised_by_company
 FROM layoffs_staging2
 GROUP BY company
-ORDER BY company DESC
+ORDER BY MAX(funds_raised_millions) DESC
 LIMIT 1;
 
-SELECT company,MIN(funds_raised_millions)a 
+SELECT company,MIN(funds_raised_millions) min_funds_raisedby_company
 FROM layoffs_staging2
 GROUP BY company
 HAVING MIN(funds_raised_millions) IS NOT NULL
