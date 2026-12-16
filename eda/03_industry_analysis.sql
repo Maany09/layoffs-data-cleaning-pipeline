@@ -110,3 +110,5 @@ FROM layoffs_staging2
 WHERE industry IS NOT NULL
 AND total_laid_off IS NOT NULL
 GROUP BY industry;
+
+
