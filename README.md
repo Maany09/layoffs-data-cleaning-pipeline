@@ -1,293 +1,114 @@
-# MySQL Data Cleaning — Global Tech Layoffs (2020–2023)
-
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-CC2927?style=for-the-badge&logo=databricks&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-
-
-An end-to-end data cleaning project built using **MySQL**, transforming a raw global technology layoffs dataset into a structured and validated dataset. The project follows a systematic SQL workflow covering data exploration, duplicate removal, standardization, missing-value treatment, and data validation.
-
----
-
-## Project Workflow
-
-| **#** | **Phase** | **Description** |
-| ----- | --------- | --------------- |
-| 1 | [Data Exploration](#1-data-exploration) | Understanding the dataset structure, distributions, and data-quality issues |
-| 2 | [Data Cleaning](#2-data-cleaning) | Removing duplicates, standardizing values, correcting inconsistencies, and handling NULL values |
-| 3 | [Data Validation](#3-data-validation) | Verifying record counts, duplicates, NULL values, whitespace, dates, and numerical consistency |
-| 4 | [Cleaned Dataset Export](#4-cleaned-dataset-export) | Exporting and verifying the final cleaned dataset in CSV format |
-
-The entire workflow was performed on the `world_layoffs` MySQL database, using staging tables to perform transformations while preserving the original dataset.
-
----
-
-## Repository Structure
-
-```text
-layoffs-data-cleaning-pipeline/
-│
-├── datasets/
-│   ├── layoffs_raw.csv
-│   └── layoffs_cleaned.csv
-│
-├── sql scripts/
-│   ├── 01_data_exploration.sql
-│   ├── 02_data_cleaning.sql
-│   └── 03_data_validation.sql
-│
-├── eda/
-│   ├── 01_overview_metrics.sql
-│   ├── 02_time_series_analysis.sql
-│   ├── 03_industry_analysis.sql
-│   ├── 04_country_analysis.sql
-│   ├── 05_company_analysis.sql
-│   ├── 06_stage_analysis.sql
-│   └── 07_funding_analysis.sql
-│
-├── advanced analytics/
-│   └── advanced_buisness_analytics.sql
-│
-├── sql/
-│   ├── schema_and_views.sql
-│   └── seed_from_csv.py
-│
-├── backend/
-│   ├── main.py
-│   └── requirements.txt
-│
-├── frontend/
-│   └── index.html
-│
-├── .env.example
-├── .gitignore
-└── README.md
-```
-
----
-
-## 1. Data Exploration
-
-The first phase focused on understanding the raw dataset, examining its structure, and identifying data-quality issues before performing any transformations.
-
-**Exploration performed:**
-
-| **Analysis** | **SQL Operations** |
-| ------------ | ------------------ |
-| Dataset inspection | `SELECT`, `DESCRIBE` |
-| Record count | `COUNT()` |
-| Missing-value analysis | `IS NULL` |
-| Categorical analysis | `DISTINCT`, `GROUP BY` |
-| Industry and country distributions | `GROUP BY`, `ORDER BY` |
-| Company-wise layoffs | Aggregation and sorting |
-| Numerical analysis | `MIN()`, `MAX()`, `AVG()`, `SUM()` |
-| Date range inspection | `MIN()`, `MAX()` |
-| Empty-value inspection | Conditional filtering |
+Global Tech Layoffs — Data Cleaning & Analytics
 
-**Key observations:**
+<p align="left">
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
+  <img src="https://img.shields.io/badge/SQL-336791?style=for-the-badge&logo=postgresql&logoColor=white" />
+</p>
 
-- Identified missing values across multiple columns.
-- Examined inconsistent industry and country classifications.
-- Investigated duplicate records and empty strings.
-- Analyzed layoff distributions across companies, industries, and countries.
-- Reviewed numerical values and date ranges to understand the dataset.
+An end-to-end data analytics project exploring global technology layoffs from March 2020 to March 2023. The project transforms raw, inconsistent records into a validated dataset and uses SQL to uncover trends, patterns, and business insights.
 
-→ [Data Exploration SQL Script](sql/01_data_exploration.sql)
+Project Overview
 
----
-
-## 2. Data Cleaning
+The project follows a structured analytical workflow, from initial data exploration and cleaning to advanced business analytics and interactive data visualization.
 
-This phase involved transforming the raw data into a consistent structure using MySQL. All cleaning operations were performed on staging tables, keeping the original table unchanged.
+Raw Data → Data Cleaning → Validation → EDA → Advanced Analytics → Interactive Dashboard
 
-### A. Duplicate Detection and Removal
+Dataset & Data Cleaning
 
-- Created staging tables to preserve the original dataset.
-- Used Common Table Expressions (CTEs) to structure duplicate-detection queries.
-- Applied `ROW_NUMBER()` with `PARTITION BY` to identify duplicate records.
-- Used row numbering to isolate duplicate entries and retain one record from each duplicate group.
+The original dataset contained 2,361 records. After systematic cleaning and validation, 1,995 records were retained for analysis.
 
-**SQL concepts:** `CTE`, `ROW_NUMBER()`, `PARTITION BY`, `DELETE`.
+Metric	Result
+Raw records	2,361
+Cleaned records	1,995
+Records removed	366
+Retention rate	84.50%
+Remaining duplicate groups	0
 
-### B. Text Cleaning and Standardization
+Key Operations:
 
-- Applied `TRIM()` to remove leading and trailing whitespace.
-- Standardized inconsistent industry classifications.
-- Corrected country naming inconsistencies.
-- Reviewed company and location values for consistency.
-- Standardized industry terminology, including `Crypto` to `Crypto Currency`.
+* Duplicate identification and removal using window functions.
+* Standardization of company, industry, and country values.
+* Handling missing and NULL values.
+* Date formatting and text corrections.
+* Data-quality checks and validation.
 
-**SQL concepts:** `TRIM()`, `UPDATE`, `WHERE`, `LIKE`.
+Exploratory Data Analysis
 
-### C. Missing-Value Treatment
+Analyzed the cleaned dataset to understand global layoff patterns across multiple dimensions:
 
-- Profiled NULL values across all nine columns.
-- Investigated missing industry values using company information.
-- Populated missing industry classifications where identification was possible.
-- Addressed missing date and funding-stage values.
-- Removed records where both `total_laid_off` and `percentage_laid_off` were NULL.
-- Preserved records where only one layoff metric was missing.
-- Retained unavailable funding information as NULL instead of replacing it with zero.
+* Industry-wise and country-wise layoffs.
+* Company-level layoff rankings.
+* Monthly and yearly trends.
+* Funding-stage analysis.
+* Funding raised versus total layoffs.
 
-**SQL concepts:** `IS NULL`, `UPDATE`, `DELETE`, conditional filtering.
+Advanced Business Analytics
 
-### D. Character Encoding Correction
+Applied advanced SQL techniques to investigate deeper business patterns:
 
-Identified and corrected improperly encoded location names.
+* Layoff Concentration: Company rankings and cumulative contribution analysis.
+* Year-over-Year Analysis: Annual changes and percentage comparisons.
+* Workforce Reduction Severity: Distribution of layoffs by workforce percentage.
+* Funding Analysis: Relationship between company funding and layoffs.
+* Outlier Analysis: Identification of unusually large workforce reductions.
+* Statistical Distribution: Mean, median, quartiles, and distribution analysis.
 
-**Example:**
+SQL Concepts: CTEs, Window Functions, Joins, Subqueries, CASE Statements, Aggregations, and Ranking Functions.
 
-```text
-DÃ¼sseldorf → Dusseldorf
-```
+Interactive Web Application
 
-### E. Date and Numerical Data Handling
+Developed an interactive data-storytelling website to present analytical findings through visualizations and company-level exploration.
 
-- Standardized date values.
-- Reviewed numeric columns and their data types.
-- Examined missing numerical values.
-- Preserved decimal precision in percentage and funding values.
-- Distinguished missing values from actual zero values.
+Features:
 
-→ [Data Cleaning SQL Script](sql/02_data_cleaning.sql)
+* Interactive world map and monthly layoff timeline.
+* Industry and funding-stage breakdowns.
+* Funding versus layoffs scatter plot.
+* Pareto analysis and year-over-year comparisons.
+* Workforce reduction severity and outlier analysis.
+* Statistical distribution visualization.
+* Searchable and sortable company explorer.
+* Raw versus cleaned data comparison.
 
----
+A FastAPI backend serves analytical results to the frontend through API endpoints.
 
-## 3. Data Validation
+Technology Stack
 
-After completing the cleaning operations, a separate validation phase was performed to evaluate the consistency and quality of the resulting dataset.
+Category	Technologies
+Database	MySQL, SQLite
+Query Language	SQL
+Backend	Python, FastAPI
+Frontend	HTML, CSS, JavaScript
+Tools	MySQL Workbench, VS Code
+Version Control	Git, GitHub
 
-| **Validation** | **What was checked** |
-| -------------- | -------------------- |
-| Record count | Compared original and final dataset sizes |
-| Duplicate validation | Grouped records using all nine original columns |
-| NULL validation | Counted missing values across every column |
-| Empty string validation | Checked text columns for empty values |
-| Whitespace validation | Used `TRIM()` to identify whitespace inconsistencies |
-| Standardization validation | Reviewed distinct values and their frequencies |
-| Date validation | Examined minimum, maximum, and out-of-range dates |
-| Numerical validation | Checked negative values and percentages exceeding 100 |
-| Data type validation | Reviewed column definitions and numerical statistics |
+Getting Started
 
-**Validation results:**
+1. Clone the repository
 
-- Final record count verified at 1,995.
-- All 15 empty-string and whitespace validation checks returned zero problematic values.
-- NULL values were reviewed against the cleaning decisions.
-- Duplicate combinations were checked using all nine original dataset columns.
-- Date and numerical validation queries were executed.
+git clone https://github.com/Maany09/layoffs-data-cleaning-pipeline.git
+cd layoffs-data-cleaning-pipeline
 
-→ [Data Validation SQL Script](sql/03_data_validation.sql)
+2. Install dependencies
 
----
-
-## 4. Cleaned Dataset Export
-
-The final cleaned dataset was exported from MySQL Workbench into CSV format.
-
-**Export details:**
-
-| **Property** | **Result** |
-| ------------ | ---------- |
-| Source table | `layoffs_staging2` |
-| Export format | CSV |
-| Records exported | 1,995 |
-| Columns exported | 9 |
-| Helper columns | Excluded |
-| NULL representation | `NULL` |
-
-The exported dataset was independently checked in **Visual Studio Code and Microsoft Excel** to verify the records, column structure, and representation of missing values.
-
-→ [Download Cleaned Dataset](dataset/layoffs_cleaned.csv)
-
----
-
-## Project Results
-
-| **Metric** | **Result** |
-| ---------- | --------: |
-| Original Records | 2,361 |
-| Final Cleaned Records | 1,995 |
-| Records Removed | 366 |
-| Records Retained | 84.50% |
-| Original Dataset Columns | 9 |
-| Empty String / Whitespace Checks | 15 |
-| Remaining NULL — `total_laid_off` | 378 |
-| Remaining NULL — `percentage_laid_off` | 423 |
-| Remaining NULL — `funds_raised_millions` | 165 |
-
----
-
-## Tech Stack
-
-- **MySQL** — Database engine and SQL-based data transformations.
-- **MySQL Workbench** — Query development, execution, database inspection, and CSV export.
-- **SQL** — CTEs, window functions, aggregate functions, conditional logic, and data manipulation.
-- **Visual Studio Code** — SQL script organization and CSV inspection.
-- **Git & GitHub** — Version control and project documentation.
-
----
-
-## SQL Concepts Demonstrated
-
-- Data exploration and profiling
-- Common Table Expressions (CTEs)
-- Window functions and `ROW_NUMBER()`
-- Duplicate detection and removal
-- Data standardization and text cleaning
-- NULL identification and treatment
-- Conditional updates and deletions
-- Aggregate functions and grouping
-- Date and numerical validation
-- CSV data export
-
----
-
-## Live Web Application (FastAPI + MySQL)
-
-This repository includes an interactive, scroll-driven editorial web application powered directly by the cleaned SQL dataset.
-
-### Quick start (SQLite mirror)
-
-```bash
 pip install -r backend/requirements.txt
+
+3. Initialize the dataset
+
 python sql/seed_from_csv.py
+
+4. Start the application
+
 uvicorn backend.main:app --reload --port 8000
-```
 
-Open `http://127.0.0.1:8000`.
+Open http://127.0.0.1:8000 in your browser
 
-### Connect to MySQL 8
+Author
 
-1. Copy `.env.example` to `.env` and fill in your `MYSQL_USER`, `MYSQL_PASSWORD`, and `MYSQL_DATABASE`.
-2. Install the MySQL driver: `pip install pymysql`
-3. Load schema, views, and cleaned rows: `python sql/seed_from_csv.py --mysql`
-4. Set `DB_MODE=mysql` in `.env` and restart `uvicorn backend.main:app --reload --port 8000`.
+Maany Ashit Kansara
 
-### API Endpoints
-
-- `GET /api/health`
-- `GET /api/meta`
-- `GET /api/cleaning-demo`
-- `GET /api/countries`
-- `GET /api/timeline/monthly`
-- `GET /api/timeline/yearly`
-- `GET /api/industries?sort=total|pct|companies`
-- `GET /api/stages`
-- `GET /api/funding-vs-layoffs`
-- `GET /api/companies?q=&sort=total|funds&limit=60&offset=0`
-- `GET /api/validation`
-- `GET /api/analytics`
-- `GET /api/distribution`
-
----
-
-## Author
-
-**Maany Kansara**  
-Computer Engineering Student  
-[GitHub Profile](https://github.com/Maany09)
-
----
-
+Diploma in Computer Engineering
+Government Polytechnic, Ahmedabad
