@@ -28,7 +28,7 @@ The entire workflow was performed on the `world_layoffs` MySQL database, using s
 ```text
 layoffs-data-cleaning-pipeline/
 │
-├── dataset/
+├── datasets/
 │   ├── layoffs_raw.csv
 │   └── layoffs_cleaned.csv
 │
@@ -37,6 +37,31 @@ layoffs-data-cleaning-pipeline/
 │   ├── 02_data_cleaning.sql
 │   └── 03_data_validation.sql
 │
+├── eda/
+│   ├── 01_overview_metrics.sql
+│   ├── 02_time_series_analysis.sql
+│   ├── 03_industry_analysis.sql
+│   ├── 04_country_analysis.sql
+│   ├── 05_company_analysis.sql
+│   ├── 06_stage_analysis.sql
+│   └── 07_funding_analysis.sql
+│
+├── advanced analytics/
+│   └── advanced_buisness_analytics.sql
+│
+├── sql/
+│   ├── schema_and_views.sql
+│   └── seed_from_csv.py
+│
+├── backend/
+│   ├── main.py
+│   └── requirements.txt
+│
+├── frontend/
+│   └── index.html
+│
+├── .env.example
+├── .gitignore
 └── README.md
 ```
 
@@ -216,6 +241,45 @@ The exported dataset was independently checked in **Visual Studio Code and Micro
 - Aggregate functions and grouping
 - Date and numerical validation
 - CSV data export
+
+---
+
+## Live Web Application (FastAPI + MySQL)
+
+This repository includes an interactive, scroll-driven editorial web application powered directly by the cleaned SQL dataset.
+
+### Quick start (SQLite mirror)
+
+```bash
+pip install -r backend/requirements.txt
+python sql/seed_from_csv.py
+uvicorn backend.main:app --reload --port 8000
+```
+
+Open `http://127.0.0.1:8000`.
+
+### Connect to MySQL 8
+
+1. Copy `.env.example` to `.env` and fill in your `MYSQL_USER`, `MYSQL_PASSWORD`, and `MYSQL_DATABASE`.
+2. Install the MySQL driver: `pip install pymysql`
+3. Load schema, views, and cleaned rows: `python sql/seed_from_csv.py --mysql`
+4. Set `DB_MODE=mysql` in `.env` and restart `uvicorn backend.main:app --reload --port 8000`.
+
+### API Endpoints
+
+- `GET /api/health`
+- `GET /api/meta`
+- `GET /api/cleaning-demo`
+- `GET /api/countries`
+- `GET /api/timeline/monthly`
+- `GET /api/timeline/yearly`
+- `GET /api/industries?sort=total|pct|companies`
+- `GET /api/stages`
+- `GET /api/funding-vs-layoffs`
+- `GET /api/companies?q=&sort=total|funds&limit=60&offset=0`
+- `GET /api/validation`
+- `GET /api/analytics`
+- `GET /api/distribution`
 
 ---
 
